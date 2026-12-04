@@ -39,6 +39,9 @@ Changes: `minmax(0, 1fr)` columns, scrollable segmented controls, sticky first c
 - Reduced motion: in-app setting disables playback (button disabled with explanation).
 - Dark theme visually checked at 1440 px (`portfolio/screens/08-map-dark.jpg`).
 
+## Live deployment check
+https://sophiagiraudo.github.io/isotherm-heat-response/ — `/`, `/atlas?d=harbourside`, `/planner`, `/sites` render their views in Playwright. Deep links are served through the `404.html` fallback, so the browser logs one 404 for the document request; no application errors.
+
 ## Not done / known limitations
 - No automated contrast audit (axe) was run; contrast was chosen by token design, not measured tool-side.
 - No screen-reader session (NVDA/VoiceOver) was performed.

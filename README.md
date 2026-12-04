@@ -14,7 +14,7 @@ Portfolio concept · React + TypeScript · English / Español · **all data is s
 
 Spanish and mobile: [`06-today-es.jpg`](portfolio/screens/06-today-es.jpg), [`07-mobile-es.jpg`](portfolio/screens/07-mobile-es.jpg).
 
-**Demo:** not published yet (the repository is private). See *Deployment* below.
+**Live demo:** https://sophiagiraudo.github.io/isotherm-heat-response/
 
 ## What you can do
 1. **Today** — the week's outlook in one sentence, the key number (people with nowhere cool to go at the worst moment) and suggested decisions.
@@ -52,6 +52,8 @@ src/
 How the numbers are made is explained in `src/model/coverage.ts` and the case study.
 
 ## Deployment (GitHub Pages)
+Currently published from the `gh-pages` branch (built with `BASE_PATH=/isotherm-heat-response/ npm run build`; `404.html` gives deep links an SPA fallback, so direct links return HTTP 404 status but render the app). To redeploy, rebuild and push `dist/` to `gh-pages`.
+
 A ready-made workflow is in `docs/deploy/pages.yml`. To enable it, copy it to `.github/workflows/pages.yml` and push (the CLI token used to create this repo had no `workflow` scope, so it was not added automatically). It builds and deploys **only when run manually** (Actions → "Deploy to GitHub Pages" → Run workflow). The Vite base path is set automatically to `/isotherm-heat-response/` on GitHub Actions. GitHub Pages for a **private** repository requires a paid plan; on a free account the repository must be made public first.
 
 ## Documentation

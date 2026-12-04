@@ -14,7 +14,7 @@ Resume point for any future session. Update **Progress** and **Decisions** at ev
 | 6 | Implementation | 5 views, signature simulator, persistence, palette, responsive, no dead controls | ✅ |
 | 7 | QA & critique | lint/typecheck/test/build green, 5 widths captured, 3 critique rounds in QA_REPORT.md | ✅ |
 | 8 | Case study & README | CASE_STUDY.md, README with screenshots, portfolio/ folder | ✅ |
-| 9 | Deployment | Pages workflow prepared; publication only after user approval | 🟡 workflow in docs/deploy/pages.yml (push to .github/workflows needs a token with `workflow` scope); not published — repo private |
+| 9 | Deployment | Pages workflow prepared; publication only after user approval | ✅ repo made public and published 2026-12-04 at https://sophiagiraudo.github.io/isotherm-heat-response/ (gh-pages branch; verified with Playwright) |
 
 ## Decisions
 - 2026-12-04 — Domain: extreme-heat response operations. Product: **Isotherm**. Fictional city "Port Calder", all data simulated.
