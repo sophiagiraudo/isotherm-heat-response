@@ -56,6 +56,7 @@ export function HourTrack({
   const ref = useRef<HTMLDivElement>(null);
   const [hoverH, setHoverH] = useState<number | null>(null);
   const dragging = useRef(false);
+  const [isDragging, setIsDragging] = useState(false);
 
   const paths = useMemo(() => series.map((s) => ({ ...s, d: pathFor(s.values, Math.max(1, yMax), height, s.kind !== 'line') })), [series, yMax, height]);
 
@@ -66,6 +67,7 @@ export function HourTrack({
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     dragging.current = true;
+    setIsDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     setCursor(hourFromX(e.clientX));
   };
@@ -74,7 +76,7 @@ export function HourTrack({
     setHoverH(h);
     if (dragging.current) setCursor(h);
   };
-  const onPointerUp = () => { dragging.current = false; };
+  const onPointerUp = () => { dragging.current = false; setIsDragging(false); };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const step = e.shiftKey ? 24 : 1;
@@ -134,7 +136,7 @@ export function HourTrack({
         <div className="htrack__cursor" style={{ left: `${(cx / W) * 100}%` }}>
           <span className="htrack__cursor-flag t-data">{shortStamp(cursor)}</span>
         </div>
-        {tooltip && tipH !== null && !dragging.current && (
+        {tooltip && tipH !== null && !isDragging && (
           <div className="htrack__tip" style={{ left: `${((tipH + 0.5) / HOURS) * 100}%` }} role="presentation">
             <span className="t-data">{dayShort(dayOf(tipH))} {clock(hourOf(tipH))}</span>
             {tooltip(tipH)}

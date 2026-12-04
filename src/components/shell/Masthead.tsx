@@ -1,7 +1,7 @@
-import { NavLink, Link, useLocation } from 'react-router';
+import { NavLink, Link } from 'react-router';
 import * as Popover from '@radix-ui/react-popover';
 import { Menu, Search, Settings2, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useStore, getActiveScenario } from '../../store/store';
 import { NOW_HOUR, stamp } from '../../lib/time';
 import { useLang, useT, type Lang } from '../../i18n';
@@ -109,8 +109,6 @@ export function Masthead({ onOpenPalette }: { onOpenPalette: () => void }) {
   const setCursor = useStore((s) => s.setCursor);
   const plan = useStore(getActiveScenario);
   const [menu, setMenu] = useState(false);
-  const loc = useLocation();
-  useEffect(() => setMenu(false), [loc.pathname]);
 
   return (
     <header className="masthead">
@@ -120,7 +118,7 @@ export function Masthead({ onOpenPalette }: { onOpenPalette: () => void }) {
           <ul>
             {SECTIONS.map((s) => (
               <li key={s.to}>
-                <NavLink to={s.to} end={'end' in s ? s.end : false} className="mast__link">
+                <NavLink to={s.to} end={'end' in s ? s.end : false} className="mast__link" onClick={() => setMenu(false)}>
                   <span className="mast__n t-data" aria-hidden="true">{s.n}</span>
                   {t.nav[s.key]}
                 </NavLink>

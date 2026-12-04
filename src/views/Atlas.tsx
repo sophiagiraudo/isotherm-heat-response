@@ -46,6 +46,7 @@ export function Atlas() {
   const [view, setView] = useState<'map' | 'table'>('map');
   const [playing, setPlaying] = useState(false);
   const reduced = useReducedMotion();
+  const isPlaying = playing && !reduced;
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
@@ -58,17 +59,14 @@ export function Atlas() {
   };
 
   useEffect(() => {
-    if (!playing) return;
+    if (!isPlaying) return;
     timer.current = window.setInterval(() => {
       const c = useStore.getState().cursor;
       if (c >= HOURS - 1) setPlaying(false);
       else setCursor(c + 1);
     }, 220);
     return () => window.clearInterval(timer.current);
-  }, [playing, setCursor]);
-  useEffect(() => {
-    if (reduced) setPlaying(false);
-  }, [reduced]);
+  }, [isPlaying, setCursor]);
 
   const sel = selectedId ? DISTRICT_BY_ID[selectedId] : null;
 
@@ -159,8 +157,8 @@ export function Atlas() {
               <div className="timebar__actions">
                 <Tip content={reduced ? t.atlas.playOff : t.atlas.playHint}>
                   <span>
-                    <Button size="sm" variant="secondary" disabled={reduced} icon={playing ? <Pause /> : <Play />} onClick={() => setPlaying((p) => !p)} aria-pressed={playing}>
-                      {playing ? t.atlas.pause : t.atlas.play}
+                    <Button size="sm" variant="secondary" disabled={reduced} icon={isPlaying ? <Pause /> : <Play />} onClick={() => setPlaying((p) => !p)} aria-pressed={isPlaying}>
+                      {isPlaying ? t.atlas.pause : t.atlas.play}
                     </Button>
                   </span>
                 </Tip>

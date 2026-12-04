@@ -1,5 +1,7 @@
 # UX Architecture — Isotherm
 
+> **Update after critique round 1 (QA_REPORT.md):** sections are labelled in plain language in the UI — 01 Today, 02 Map, 03 Plan, 04 Centres, 05 Decisions — and the product is available in English and Spanish. "Exposure gap (person-hours)" is presented as *unprotected hours*, and the headline metric became *people with nowhere cool to go at the worst moment*.
+
 > **Status of evidence.** Personas, pains and journeys below are **design hypotheses** derived from desk research (public-health literature on cooling centres, NWS HeatRisk definitions, municipal heat-plan structure). No interviews or usability tests were conducted. All product data is **simulated** for a fictional city, Port Calder.
 
 ## 1. Personas (hypothetical)

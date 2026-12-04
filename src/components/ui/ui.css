@@ -36,14 +36,15 @@
 .btn--danger:hover:not(:disabled) { background: var(--accent); color: var(--accent-fg); }
 
 /* ---------- Segmented ---------- */
-.seg { border: 0; margin: 0; padding: 0; min-width: 0; }
+.seg { border: 0; margin: 0; padding: 0; min-width: 0; max-width: 100%; }
 .seg__legend { margin-bottom: var(--s0); padding: 0; }
 .seg__track {
   display: inline-flex;
   border: var(--rule-w) solid var(--rule-strong);
   border-radius: var(--radius-1);
-  overflow: hidden;
+  overflow-x: auto;
   max-width: 100%;
+  scrollbar-width: none;
 }
 .seg__opt { position: relative; display: flex; }
 .seg__opt + .seg__opt { border-left: var(--rule-w) solid var(--rule-strong); }

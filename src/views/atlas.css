@@ -1,4 +1,4 @@
-.atlas__controls { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.atlas__controls { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; min-width: 0; max-width: 100%; }
 .atlas__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(300px, 4fr); gap: var(--s5); padding-top: var(--s4); }
 .atlas__keys { display: flex; justify-content: space-between; align-items: end; gap: var(--s3); flex-wrap: wrap; margin: var(--s2) 0 var(--s4); }
 .atlas__keys .legend { width: min(420px, 100%); }
