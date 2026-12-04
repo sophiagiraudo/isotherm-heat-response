@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage, type StateStorage } from 'zustand/middleware';
 import { SEED_SITES, type Site } from '../data/sites';
 import { cityPeakHour } from '../data/forecast';
-import { NOW_HOUR, HOURS } from '../lib/time';
+import { HOURS } from '../lib/time';
 import { clamp } from '../lib/rng';
 import { newScenario, type Preset, type Scenario } from '../model/scenario';
 
@@ -68,7 +68,7 @@ const seed = (): State => ({
   activeId: null,
   draftId: null,
   log: [],
-  cursor: NOW_HOUR,
+  cursor: cityPeakHour(4),
   layer: 'hi',
   selectedDistrict: null,
   theme: 'system',

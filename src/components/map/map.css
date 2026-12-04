@@ -1,0 +1,111 @@
+.citymap { position: relative; margin: 0; min-width: 0; }
+.citymap__svg { display: block; width: 100%; height: auto; user-select: none; }
+.citymap__sea { fill: var(--sea); }
+.citymap__sea-line { stroke: var(--sea-line); stroke-width: 1; }
+.citymap__water-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  fill: var(--fg-faint);
+  letter-spacing: 0.08em;
+}
+.citymap__cell {
+  stroke: var(--map-edge);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill var(--dur-2) var(--ease-out);
+  cursor: pointer;
+  outline: none;
+}
+.citymap__cell[role='img'] { cursor: default; }
+.citymap__cell:hover { filter: brightness(0.94) saturate(1.05); }
+:root[data-theme='dark'] .citymap__cell:hover { filter: brightness(1.15); }
+.citymap__cell:focus-visible { stroke: var(--focus); stroke-width: 5; box-shadow: none; }
+.citymap__noevents { pointer-events: none; }
+.citymap__hatch { stroke: rgba(255, 255, 255, 0.28); stroke-width: 2; }
+.citymap__river { fill: none; stroke: var(--sea); stroke-width: 9; stroke-linecap: round; pointer-events: none; }
+.citymap__iso { fill: none; stroke: var(--fg); stroke-width: 0.9; opacity: 0.55; pointer-events: none; }
+.citymap__iso.is-major { stroke-width: 1.4; opacity: 0.85; }
+.citymap__iso-label {
+  font-family: var(--font-data);
+  font-size: 15px;
+  font-weight: 500;
+  fill: var(--fg);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.citymap__coast { fill: none; stroke: var(--fg); stroke-width: 1.6; pointer-events: none; }
+.citymap__sel-outline { fill: none; stroke: var(--fg); stroke-width: 4.5; pointer-events: none; }
+.citymap__reach {
+  fill: color-mix(in srgb, var(--cool) 8%, transparent);
+  stroke: var(--cool);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+  pointer-events: none;
+  animation: reach-in var(--dur-3) var(--ease-out);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes reach-in { from { opacity: 0; transform: scale(0.92); } }
+
+.citymap__site { pointer-events: none; }
+.citymap__site > * { stroke-width: 2.2; transition: fill var(--dur-2), stroke var(--dur-2); }
+.citymap__site.is-open > * { fill: var(--fg); stroke: var(--bg); }
+.citymap__site.is-closed > * { fill: var(--bg); stroke: var(--fg); }
+.citymap__site.is-standby > * { fill: var(--bg); stroke: var(--fg); stroke-dasharray: 3 2.4; }
+.citymap__site.is-unavailable > * { fill: var(--accent); stroke: var(--bg); }
+.citymap__site.is-focus > * { stroke: var(--cool); stroke-width: 4; }
+
+.citymap__label {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--fg);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  opacity: 0.8;
+}
+.citymap__label.is-selected { font-size: 19px; opacity: 1; }
+
+.citymap__tip {
+  position: absolute;
+  transform: translate(14px, -50%);
+  background: var(--bg-inverse);
+  color: var(--fg-inverse);
+  padding: 6px 10px;
+  font-size: var(--text-xs);
+  display: grid;
+  gap: 1px;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 5;
+  border-radius: var(--radius-1);
+}
+.citymap__tip strong { font-size: var(--text-sm); }
+
+/* ---- Legend ---- */
+.legend { display: grid; gap: 4px; min-width: 0; }
+.legend__ramp { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(28px, 1fr); }
+.legend__ramp li { display: grid; gap: 3px; }
+.legend__sw { display: block; height: 10px; }
+.legend__ramp li.is-hatched .legend__sw {
+  background-image: repeating-linear-gradient(-45deg, transparent 0 3px, rgba(255, 255, 255, 0.3) 3px 4px) !important;
+  background-color: var(--risk-4);
+}
+.legend__l { font-size: 10px; color: var(--fg-subtle); white-space: nowrap; }
+
+.sitekey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--text-xs); color: var(--fg-muted); }
+.sitekey li { display: inline-flex; align-items: center; gap: 5px; }
+.sitekey svg { width: 14px; height: 14px; }
+.sitekey .sk-open { fill: var(--fg); stroke: var(--bg); stroke-width: 1.5; }
+.sitekey .sk-closed { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
+.sitekey .sk-standby { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 2.5 2; }
+.sitekey .sk-unavail { fill: var(--accent); }

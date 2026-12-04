@@ -129,6 +129,15 @@
   --vuln-4: #407d84;
   --vuln-5: #1d5a66;
   --vuln-6: #103c46;
+
+  /* Uncovered residents ("left in the dark"): paper → ink. Fully covered = --gap-0. */
+  --gap-0: #ebe5d6;
+  --gap-1: #d9d0bd;
+  --gap-2: #b9ae98;
+  --gap-3: #8f8571;
+  --gap-4: #655c4c;
+  --gap-5: #3d372d;
+  --gap-6: #1a1915;
 }
 
 /* ---- Night shift (dark) ---- */
@@ -189,4 +198,12 @@
   --vuln-4: #3f7479;
   --vuln-5: #62a0a5;
   --vuln-6: #9bd3d6;
+
+  --gap-0: #1f201b;
+  --gap-1: #34342c;
+  --gap-2: #4f4d42;
+  --gap-3: #706c5d;
+  --gap-4: #99937f;
+  --gap-5: #c6bfaa;
+  --gap-6: #f1ead8;
 }

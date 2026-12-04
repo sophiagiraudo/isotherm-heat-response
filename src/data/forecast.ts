@@ -95,13 +95,13 @@ export function nightMinHI(id: string, day: number) {
 }
 
 export type RiskLevel = 0 | 1 | 2 | 3 | 4;
-export const RISK_LABEL = ['None', 'Minor', 'Moderate', 'Major', 'Extreme'] as const;
+export const RISK_LABEL = ['Low', 'Elevated', 'Moderate', 'High', 'Extreme'] as const;
 export const RISK_DESCRIPTION = [
-  'Little to no risk from expected heat.',
-  'Affects those extremely sensitive to heat, especially without cooling.',
-  'Affects most people sensitive to heat, especially without cooling or hydration.',
-  'Affects anyone without effective cooling or hydration.',
-  'Rare, long-duration heat with little or no overnight relief. Affects everyone without cooling.',
+  'Little or no danger from the heat.',
+  'Dangerous only for people who are very sensitive to heat and have no way to cool down.',
+  'Dangerous for older people, young children and anyone with health conditions who cannot cool down.',
+  'Dangerous for anyone without a cool place or enough water.',
+  'Rare, long-lasting heat with hot nights. Dangerous for everyone without a cool place.',
 ] as const;
 
 /** Daily HeatRisk-style level (modelled on the NWS 0–4 scale; thresholds are Isotherm's own). */
