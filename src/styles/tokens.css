@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Isotherm design tokens — "Almanac" (paper, ink, heat) + "Night shift" dark
+   Semantic tokens only are used by components; raw ramps live here.
+   ========================================================================== */
+
+:root {
+  /* ---- Type ---- */
+  --font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Schibsted Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-data: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --text-2xs: 0.6875rem; /* 11 */
+  --text-xs: 0.75rem;    /* 12 */
+  --text-sm: 0.8125rem;  /* 13 */
+  --text-md: 0.9375rem;  /* 15 */
+  --text-lg: 1.125rem;   /* 18 */
+  --text-xl: 1.375rem;   /* 22 */
+  --text-2xl: 1.75rem;   /* 28 */
+  --text-3xl: 2.25rem;   /* 36 */
+  --text-4xl: 3rem;      /* 48 */
+  --text-5xl: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem); /* 40 → 68 */
+
+  --leading-tight: 1.04;
+  --leading-snug: 1.25;
+  --leading-body: 1.5;
+  --tracking-caps: 0.08em;
+
+  /* ---- Space (4 px base) ---- */
+  --s-1: 2px;
+  --s0: 4px;
+  --s1: 8px;
+  --s2: 12px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 32px;
+  --s6: 48px;
+  --s7: 64px;
+  --s8: 96px;
+
+  --gutter: clamp(16px, 2.6vw, 40px);
+  --page-max: 1560px;
+
+  /* ---- Shape ---- */
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --rule-w: 1px;
+  --rule-strong-w: 2px;
+
+  /* ---- Motion ---- */
+  --dur-1: 110ms;
+  --dur-2: 200ms;
+  --dur-3: 340ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+
+  /* ---- Raw palette: paper & ink ---- */
+  --paper-0: #fbf8f1;
+  --paper-1: #f6f2e9;
+  --paper-2: #eee8da;
+  --paper-3: #e3dbc8;
+  --ink-0: #1a1915;
+  --ink-1: #45413a;
+  --ink-2: #67625a;
+  --ink-3: #8e877b;
+  --rule-0: #d6cdba;
+  --vermilion: #b4321e;
+  --vermilion-strong: #8e2414;
+  --teal: #1d5a66;
+  --teal-soft: #d7e5e4;
+  --moss: #3f6a2c;
+  --amber: #96600a;
+
+  /* ---- Semantic (light) ---- */
+  color-scheme: light;
+  --bg: var(--paper-1);
+  --bg-raised: var(--paper-0);
+  --bg-sunken: var(--paper-2);
+  --bg-inverse: var(--ink-0);
+  --fg: var(--ink-0);
+  --fg-muted: var(--ink-1);
+  --fg-subtle: var(--ink-2);
+  --fg-faint: var(--ink-3);
+  --fg-inverse: var(--paper-1);
+  --rule: var(--rule-0);
+  --rule-strong: var(--ink-0);
+  --accent: var(--vermilion);
+  --accent-strong: var(--vermilion-strong);
+  --accent-fg: #fff9f2;
+  --cool: var(--teal);
+  --cool-soft: var(--teal-soft);
+  --positive: var(--moss);
+  --caution: var(--amber);
+  --focus: #1d5a66;
+  --focus-halo: rgba(29, 90, 102, 0.22);
+  --selection: rgba(180, 50, 30, 0.16);
+  --shadow-pop: 0 1px 0 var(--rule), 0 18px 40px -18px rgba(26, 25, 21, 0.34);
+  --scrim: rgba(26, 25, 21, 0.38);
+  --sea: #e4e0d5;
+  --sea-line: #cfc8b8;
+  --map-edge: #fbf8f1;
+
+  /* Heat ramp (sequential, 8 steps; HI 26 → 44 °C). Hot = darker on paper. */
+  --heat-0: #f2ead6;
+  --heat-1: #efd9a8;
+  --heat-2: #e9c07c;
+  --heat-3: #e19d58;
+  --heat-4: #d47640;
+  --heat-5: #be4f2c;
+  --heat-6: #9b3020;
+  --heat-7: #6e1c15;
+
+  /* Risk levels 0–4 (modelled on NWS HeatRisk; magenta deliberately replaced by oxblood). */
+  --risk-0: #e5dfcf;
+  --risk-1: #ecd394;
+  --risk-2: #e39a54;
+  --risk-3: #c2432a;
+  --risk-4: #6e1c15;
+  --risk-fg-0: var(--ink-0);
+  --risk-fg-1: var(--ink-0);
+  --risk-fg-2: var(--ink-0);
+  --risk-fg-3: #fff7ef;
+  --risk-fg-4: #fff7ef;
+
+  /* Vulnerability ramp (cool, sequential) */
+  --vuln-0: #eef0ea;
+  --vuln-1: #d3e2df;
+  --vuln-2: #a9c9c6;
+  --vuln-3: #74a6a6;
+  --vuln-4: #407d84;
+  --vuln-5: #1d5a66;
+  --vuln-6: #103c46;
+}
+
+/* ---- Night shift (dark) ---- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121310;
+  --bg-raised: #1a1b17;
+  --bg-sunken: #0d0e0b;
+  --bg-inverse: #ece6da;
+  --fg: #ece6da;
+  --fg-muted: #c4bdaf;
+  --fg-subtle: #a29b8d;
+  --fg-faint: #7b7568;
+  --fg-inverse: #121310;
+  --rule: #2f302a;
+  --rule-strong: #ece6da;
+  --accent: #ff7a4a;
+  --accent-strong: #ff9a72;
+  --accent-fg: #1a0b05;
+  --cool: #7cc6cc;
+  --cool-soft: #1b3236;
+  --positive: #9ccf7f;
+  --caution: #f0b450;
+  --focus: #7cc6cc;
+  --focus-halo: rgba(124, 198, 204, 0.25);
+  --selection: rgba(255, 122, 74, 0.22);
+  --shadow-pop: 0 1px 0 var(--rule), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --sea: #0c0d0b;
+  --sea-line: #1f211c;
+  --map-edge: #121310;
+
+  /* On dark, hot = brighter. */
+  --heat-0: #24231d;
+  --heat-1: #3a3121;
+  --heat-2: #574024;
+  --heat-3: #7d4f25;
+  --heat-4: #a85d27;
+  --heat-5: #d26a2e;
+  --heat-6: #f2834a;
+  --heat-7: #ffb38a;
+
+  --risk-0: #2a2a24;
+  --risk-1: #5c4c27;
+  --risk-2: #9a5f26;
+  --risk-3: #e0662f;
+  --risk-4: #ffab84;
+  --risk-fg-0: #ece6da;
+  --risk-fg-1: #ece6da;
+  --risk-fg-2: #fff3e6;
+  --risk-fg-3: #1a0b05;
+  --risk-fg-4: #1a0b05;
+
+  --vuln-0: #1b1f1d;
+  --vuln-1: #1c2b2c;
+  --vuln-2: #1f3b3e;
+  --vuln-3: #2a5458;
+  --vuln-4: #3f7479;
+  --vuln-5: #62a0a5;
+  --vuln-6: #9bd3d6;
+}
